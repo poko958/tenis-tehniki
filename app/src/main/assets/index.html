@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="bg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Тенис техники</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px Arial,sans-serif;background:#f3f6f2;color:#18251d}
+header{background:#145b3b;color:white;padding:25px 18px;text-align:center}header h1{margin:0 0 8px}
+main{max-width:760px;margin:auto;padding:16px}.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+button{border:0;border-radius:12px;padding:14px;background:#dce9df;color:#17452e;font-weight:bold;font-size:15px}
+button.active{background:#17633f;color:white}.panel{background:white;border-radius:14px;padding:18px;margin-top:14px;box-shadow:0 2px 9px #0001}
+h2{color:#17633f;margin-top:0}li{margin:9px 0;line-height:1.45}.tip{background:#eef7ef;padding:12px;border-left:4px solid #26804e;border-radius:7px}
+</style></head><body>
+<header><h1>Тенис техники</h1><div>Практическо ръководство за игра на корт</div></header>
+<main><div class="tabs" id="tabs"></div><section class="panel" id="content"></section></main>
+<script>
+const lessons=[
+{title:"Форхенд",intro:"Удар от страната на водещата ръка.",steps:["Застани странично спрямо мрежата и следи топката.","Завърти раменете и подготви ракетата назад.","Премести тежестта напред и удари пред тялото.","Завърши движението високо, през рамото."],drills:["Размяна от място с партньор.","10 контролирани удара по диагонал."],tip:"Гледай топката до контакта и не стискай дръжката прекалено силно."},
+{title:"Бекхенд",intro:"Удар от страната, противоположна на водещата ръка.",steps:["Подготви се рано и завърти раменете.","Избери удобен хват и стабилна позиция.","Контактувай с топката пред тялото.","Завърши плавно в посоката на удара."],drills:["Удари по диагонал с контрол.","Редувай бекхенд и форхенд."],tip:"Дръж главата стабилна и използвай краката за баланс."},
+{title:"Сервис",intro:"Ударът, с който започва всяко разиграване.",steps:["Застани зад основната линия.","Постави топката в свободната ръка и ракетата готова.","Подхвърли топката пред себе си и леко встрани.","Удари в най-високата удобна точка и приземи балансирано."],drills:["Практикувай само подхвърлянето.","Направи серии от 5 сервиса с фокус върху точността."],tip:"Първо търси постоянство и контрол, а не максимална сила."},
+{title:"Воле",intro:"Удар преди топката да отскочи от корта.",steps:["Застани близо до мрежата с леко свити колене.","Дръж ракетата пред тялото.","Направи кратко движение към топката.","Насочи лицето на ракетата към целта."],drills:["Подавайте си леки топки близо до мрежата.","Редувай форхенд и бекхенд волета."],tip:"Използвай кратко движение и стабилна китка."},
+{title:"Придвижване по корта",intro:"Добрата позиция помага да стигнеш навреме до топката.",steps:["Движи се на леко свити колене и на предната част на стъпалата.","След удара се връщай към подходяща централна позиция.","Използвай малки коригиращи стъпки преди удара.","Спирай балансирано, когато контактуваш с топката."],drills:["Движение наляво и надясно по сигнал.","Редувай къса и дълбока топка."],tip:"Не стой на пети и се подготвяй за следващия удар веднага."}
+];
+const tabs=document.getElementById('tabs'),content=document.getElementById('content');
+function show(i){document.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('active',i===j));let x=lessons[i];content.innerHTML=`<h2>${x.title}</h2><p>${x.intro}</p><h3>Основни стъпки</h3><ol>${x.steps.map(s=>`<li>${s}</li>`).join('')}</ol><h3>Упражнения</h3><ul>${x.drills.map(s=>`<li>${s}</li>`).join('')}</ul><p class="tip"><b>Практически съвет:</b> ${x.tip}</p>`}
+lessons.forEach((x,i)=>{let b=document.createElement('button');b.textContent=x.title;b.onclick=()=>show(i);tabs.appendChild(b)});show(0);
+</script></body></html>
